@@ -1,0 +1,11 @@
+<div [class.active]="isSelected">
+  <h2>{{ trip().selectedTripName }}</h2>
+  <p>{{ trip().destination }}, {{ trip().country }}</p>
+
+  <p>Trip ID: {{ trip().id }}</p>
+  <p>Selected ID: {{ selectedTripId() }}</p>
+  <p>Is selected: {{ isSelected }}</p>
+
+  <button (click)="onSelectTrip()">Select Trip</button>
+  <button (click)="onDeleteTrip()">Delete Trip</button>
+</div>

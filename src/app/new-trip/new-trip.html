@@ -1,0 +1,12 @@
+<form (ngSubmit)="onSubmit()">
+  <input type="text" placeholder="Trip Name" [(ngModel)]="enteredTripName" name="tripName" />
+  <input
+    type="text"
+    placeholder="Destination"
+    [(ngModel)]="enteredDestination"
+    name="destination"
+  />
+  <input type="text" placeholder="Country" [(ngModel)]="enteredCountry" name="country" />
+  <button type="button" (click)="onCancel()">Cancel</button>
+  <button type="submit">Add Trip</button>
+</form>

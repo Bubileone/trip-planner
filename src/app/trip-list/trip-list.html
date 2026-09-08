@@ -1,0 +1,8 @@
+@for (trip of trips(); track trip.id) {
+  <app-trip-card
+    [selectedTripId]="selectedTripId()"
+    [trip]="trip"
+    (select)="onSelectTrip($event)"
+    (delete)="onDeleteTrip($event)"
+  ></app-trip-card>
+}
