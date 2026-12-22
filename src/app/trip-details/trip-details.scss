@@ -1,0 +1,19 @@
+.trip-details {
+  padding: 20px;
+  background: #f8fafc;
+  border-left: 4px solid var(--primary);
+  border-radius: 8px;
+}
+
+.details-label {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+p {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+}

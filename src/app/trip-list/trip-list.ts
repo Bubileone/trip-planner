@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { Trip } from '../trip.model';
 import { TripCard } from '../trip-card/trip-card';
 
@@ -11,14 +11,4 @@ import { TripCard } from '../trip-card/trip-card';
 export class TripList {
   trips = input.required<Trip[]>();
   selectedTripId = input.required<string>();
-
-  select = output<string>();
-  delete = output<string>();
-
-  onSelectTrip(selectedTripId: string) {
-    this.select.emit(selectedTripId);
-  }
-  onDeleteTrip(deletedTripId: string) {
-    this.delete.emit(deletedTripId);
-  }
 }

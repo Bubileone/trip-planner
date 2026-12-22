@@ -1,20 +1,32 @@
 <app-header [title]="appTitle"></app-header>
-<h2>My Trips</h2>
-<app-trip-list
-  [selectedTripId]="selectedTripId()"
-  [trips]="trips"
-  (select)="onSelectTrip($event)"
-  (delete)="onDeleteTrip($event)"
->
-</app-trip-list>
-<p>{{ startDate }} - {{ endDate }}</p>
 
-@if (selectedTripId()) {
-  <app-trip-details [selectedTripId]="selectedTripId()"></app-trip-details>
-} @else {
-  <p>No trip selected.</p>
-}
-@if (isAddingTrip()) {
-  <app-new-trip (add)="onAddTrip($event)" (cancel)="onCancelAddTrip()"></app-new-trip>
-}
-<button (click)="onStartAddTrip()">+ Add Trip</button>
+<main class="dashboard">
+  <section class="page-heading">
+    <div>
+      <h2>My Trips</h2>
+      <p>{{ trips().length }} planned trips</p>
+    </div>
+
+    <button class="btn btn-primary" (click)="onStartAddTrip()">+ Add Trip</button>
+  </section>
+
+  @if (isAddingTrip()) {
+    <app-new-trip (add)="onAddTrip($event)" (cancel)="onCancelAddTrip()"></app-new-trip>
+  }
+
+  <app-trip-list [selectedTripId]="selectedTripId()" [trips]="trips()"></app-trip-list>
+
+  <section class="details-panel">
+    <h2>Trip Details</h2>
+
+    @if (selectedTripId()) {
+      <app-trip-details [selectedTripId]="selectedTripId()"></app-trip-details>
+    } @else {
+      <div class="empty-state">
+        <span>✈</span>
+        <h3>No trip selected</h3>
+        <p>Select a trip to view its details.</p>
+      </div>
+    }
+  </section>
+</main>

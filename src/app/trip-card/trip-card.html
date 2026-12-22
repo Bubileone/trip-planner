@@ -1,11 +1,34 @@
-<div [class.active]="isSelected">
-  <h2>{{ trip().selectedTripName }}</h2>
-  <p>{{ trip().destination }}, {{ trip().country }}</p>
+<app-card>
+  <div class="trip-card" [class.active]="isSelected">
+    <div class="trip-card-top">
+      <span class="trip-icon">✈</span>
 
-  <p>Trip ID: {{ trip().id }}</p>
-  <p>Selected ID: {{ selectedTripId() }}</p>
-  <p>Is selected: {{ isSelected }}</p>
+      @if (isSelected) {
+        <span class="selected-label">✓ Selected</span>
+      }
+    </div>
 
-  <button (click)="onSelectTrip()">Select Trip</button>
-  <button (click)="onDeleteTrip()">Delete Trip</button>
-</div>
+    <div class="trip-info">
+      <h2>{{ trip().selectedTripName }}</h2>
+
+      <p>
+        {{ trip().destination }},
+        {{ trip().country | uppercase }}
+      </p>
+    </div>
+
+    <div class="trip-actions">
+      <button
+        class="btn"
+        [class.btn-primary]="isSelected"
+        [class.btn-secondary]="!isSelected"
+        [attr.aria-pressed]="isSelected"
+        (click)="onSelectTrip()"
+      >
+        {{ isSelected ? 'Selected' : 'Select Trip' }}
+      </button>
+
+      <button class="btn btn-danger" (click)="onDeleteTrip()">Delete Trip</button>
+    </div>
+  </div>
+</app-card>

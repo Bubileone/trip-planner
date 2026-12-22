@@ -1,1 +1,92 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --primary: #0d9488;
+  --primary-dark: #0f766e;
+  --primary-light: #e6f3f1;
+
+  --background: #f1f5f9;
+  --surface: #ffffff;
+
+  --text-primary: #142d40;
+  --text-secondary: #64748b;
+
+  --border: #e2e8f0;
+  --danger: #dc2626;
+
+  --radius: 14px;
+  --shadow: 0 4px 16px rgba(20, 45, 64, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: 'Segoe UI', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #5eead4;
+  outline-offset: 3px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+
+  &:hover {
+    background: var(--primary-dark);
+  }
+}
+
+.btn-secondary {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+
+  &:hover {
+    background: #ccfbf1;
+  }
+}
+
+.btn-danger {
+  background: transparent;
+  color: var(--danger);
+
+  &:hover {
+    background: #fef2f2;
+  }
+}
